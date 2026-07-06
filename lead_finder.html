@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Finder US And UK — Local Business Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080a16;
+    --bg-2:#0d1024;
+    --panel: rgba(255,255,255,0.035);
+    --panel-solid:#111529;
+    --border: rgba(140,130,255,0.16);
+    --border-strong: rgba(140,130,255,0.35);
+    --violet:#7c6bff;
+    --blue:#3fb8ff;
+    --grad: linear-gradient(120deg, #7c6bff 0%, #4f8bff 50%, #3fd0ff 100%);
+    --text:#eef0fb;
+    --text-dim:#8990b8;
+    --text-faint:#565d82;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --display: 'Sora', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(124,107,255,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(63,208,255,0.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 90px;}
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:44px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:-0.3px;
+  }
+  .brand .mark{
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:600;
+    color:#0a0c1a;
+    box-shadow:0 0 24px rgba(124,107,255,0.45);
+  }
+  .tag{
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    text-align:right;
+    line-height:1.7;
+  }
+
+  /* Hero card */
+  .hero{
+    position:relative;
+    border-radius:24px;
+    padding:52px 48px;
+    text-align:center;
+    background: linear-gradient(180deg, rgba(124,107,255,0.10), rgba(17,21,41,0.4));
+    border:1px solid var(--border-strong);
+    box-shadow: 0 0 80px -20px rgba(124,107,255,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+    margin-bottom:36px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 50% 0%, rgba(63,208,255,0.18), transparent 60%);
+    pointer-events:none;
+  }
+  .badge-circle{
+    width:64px;height:64px;
+    border-radius:50%;
+    margin:0 auto 22px;
+    display:flex;align-items:center;justify-content:center;
+    background: radial-gradient(circle, rgba(124,107,255,0.25), rgba(63,208,255,0.08));
+    border:1px solid var(--border-strong);
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:13px;
+    color:var(--blue);
+    box-shadow:0 0 30px rgba(63,208,255,0.35);
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:-0.8px;
+    margin:0 0 16px;
+    background: linear-gradient(120deg,#fff, #c9d0ff 60%, #9fe0ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p{
+    max-width:640px;
+    margin:0 auto;
+    color:var(--text-dim);
+    font-size:14.5px;
+    line-height:1.75;
+  }
+
+  .card{
+    position:relative;
+    background:var(--panel);
+    backdrop-filter: blur(16px);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px 32px;
+    margin-bottom:22px;
+  }
+  .field-num{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin-bottom:16px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .field-num::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--grad);
+    box-shadow:0 0 8px var(--blue);
+  }
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+
+  label{
+    display:block;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--text-dim);
+    margin-bottom:9px;
+    font-weight:600;
+  }
+  select, input[type=text], input[type=password]{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:rgba(255,255,255,0.03);
+    font-family:var(--sans);
+    font-size:14px;
+    color:var(--text);
+  }
+  select:focus, input:focus{
+    outline:none;
+    border-color:var(--violet);
+    box-shadow:0 0 0 3px rgba(124,107,255,0.18);
+  }
+  select option{background:#111529;color:var(--text);}
+  input::placeholder{color:var(--text-faint);}
+
+  .row-inline{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:24px;}
+  .speed-label{font-size:12px;color:var(--text-dim);}
+
+  input[type=range]{width:180px;accent-color:var(--violet);}
+
+  .btn{
+    background:var(--grad);
+    color:#080a16;
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:13.5px;
+    cursor:pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:0 0 24px rgba(124,107,255,0.35);
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(124,107,255,0.5);}
+  .btn:disabled{background:#2a2f47;color:var(--text-faint);box-shadow:none;cursor:not-allowed;transform:none;}
+  .btn-ghost{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--border-strong);
+    box-shadow:none;
+  }
+  .btn-ghost:hover{border-color:var(--violet);background:rgba(124,107,255,0.08);transform:none;box-shadow:none;}
+
+  .status-strip{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:30px 0 14px;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--text-dim);
+    font-weight:600;
+  }
+  .status-strip .live{
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--blue);
+    box-shadow:0 0 10px var(--blue);
+    animation:pulse 1.2s infinite ease-in-out;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .dot.idle{animation:none;background:var(--text-faint);box-shadow:none;}
+
+  .badge-circle.working{
+    animation: badgeGlow 1.4s infinite ease-in-out;
+  }
+  @keyframes badgeGlow{
+    0%,100%{box-shadow:0 0 30px rgba(63,208,255,0.35);}
+    50%{box-shadow:0 0 46px rgba(63,208,255,0.85);}
+  }
+
+  .status-strip.warning .live{
+    color:#ffb454;
+  }
+  .status-strip.warning .dot{
+    background:#ffb454;
+    box-shadow:0 0 10px #ffb454;
+  }
+
+  #log{
+    height:120px;
+    overflow-y:auto;
+    background:rgba(0,0,0,0.35);
+    border:1px solid var(--border);
+    border-radius:14px;
+    color:#9fe0d9;
+    font-family:var(--mono);
+    font-size:12px;
+    padding:16px 18px;
+    line-height:1.8;
+  }
+  #log div{opacity:0;animation:fadeIn 0.3s forwards;}
+  @keyframes fadeIn{to{opacity:1;}}
+
+  table{width:100%;border-collapse:collapse;margin-top:0;font-size:13px;}
+  thead th{
+    text-align:left;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--text-dim);
+    border-bottom:1px solid var(--border);
+    padding:12px 12px;
+    font-weight:600;
+  }
+  tbody td{
+    padding:14px 12px;
+    border-bottom:1px solid var(--border);
+    vertical-align:top;
+    color:var(--text);
+  }
+  tbody tr:hover{background:rgba(124,107,255,0.06);}
+  .name-cell{font-weight:600;color:#c9d0ff;}
+  tbody td{position:relative;}
+  .cell-value{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;}
+  .copy-btn{
+    opacity:0;
+    background:rgba(124,107,255,0.14);
+    border:1px solid var(--border-strong);
+    color:var(--blue);
+    border-radius:6px;
+    width:22px;height:22px;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    margin-left:8px;
+    vertical-align:middle;
+    transition:opacity 0.12s ease, background 0.12s ease;
+  }
+  tbody tr:hover .copy-btn, tbody td:hover .copy-btn{opacity:1;}
+  .copy-btn:hover{background:rgba(124,107,255,0.3);}
+  .copy-btn.copied{opacity:1;background:rgba(63,208,255,0.25);color:#3fd0ff;}
+  .muted{color:var(--text-faint);font-size:12px;}
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .empty-state{
+    padding:64px 20px;
+    text-align:center;
+    color:var(--text-faint);
+    font-size:13px;
+    border:1px dashed var(--border-strong);
+    border-radius:16px;
+  }
+  .empty-state .big{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:20px;
+    color:var(--text);
+    margin-bottom:8px;
+  }
+
+  .count-badge{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:24px;
+    background: var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .card table{border-radius:14px;overflow:hidden;}
+
+  footer{
+    margin-top:44px;
+    font-size:11.5px;
+    color:var(--text-faint);
+    border-top:1px solid var(--border);
+    padding-top:20px;
+    text-align:center;
+  }
+  .note{
+    font-size:12px;
+    color:var(--text-dim);
+    margin-top:12px;
+    line-height:1.7;
+  }
+  .note code{
+    background:rgba(124,107,255,0.12);
+    border:1px solid var(--border);
+    padding:1px 6px;
+    border-radius:5px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:#c9d0ff;
+  }
+  .note em{color:#c9d0ff;font-style:normal;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="mark">LF</span>Lead Finder US And UK</div>
+    <div class="tag">Local Business Finder<br>Powered by Google Places</div>
+  </header>
+
+  <div class="hero">
+    <div class="badge-circle" id="apiBadge">API</div>
+    <h1>Find local businesses,<br>the official way</h1>
+    <p>Lead Finder runs entirely in your browser through Google's own Places API — no scraping, no automation against Google Maps itself. Pick a US or UK city and a business type, then let it work through the results at whatever pace you set.</p>
+  </div>
+
+  <div class="card">
+    <div class="field-num">01 — Credentials</div>
+    <label for="credKeyInput">Google API Key</label>
+    <input type="password" id="credKeyInput" placeholder="AIzaSy...">
+    <div class="row-inline" style="margin-top:22px;">
+      <button class="btn btn-ghost" id="saveKeyBtn">Save Key</button>
+      <span class="speed-label" id="credStatus">Not set</span>
+    </div>
+    <div class="note">In Google Cloud Console, enable <em>Maps JavaScript API</em> and <em>Places API</em> on this key. Stays in this browser only — never saved or sent anywhere else.</div>
+  </div>
+
+  <div class="card">
+    <div class="field-num">02 — Search Parameters</div>
+    <div class="grid2">
+      <div>
+        <label for="countrySelect">Country</label>
+        <select id="countrySelect"></select>
+      </div>
+      <div>
+        <label for="citySelect">City</label>
+        <select id="citySelect"></select>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <label for="typeSelect">Business Type</label>
+      <select id="typeSelect"></select>
+      <input type="text" id="customTypeInput" placeholder="Type your business category..." style="margin-top:12px;display:none;">
+    </div>
+
+    <div class="row-inline">
+      <div>
+        <label style="margin-bottom:4px;">Speed</label>
+        <input type="range" id="speedSlider" min="1" max="5" value="3">
+        <span class="speed-label" id="speedLabel">Moderate — 2.5s between requests</span>
+      </div>
+    </div>
+
+    <div class="row-inline" style="margin-top:26px;">
+      <button class="btn" id="startBtn">Start Finding</button>
+      <button class="btn btn-ghost" id="stopBtn" disabled>Stop</button>
+      <button class="btn btn-ghost" id="exportBtn" disabled>Export CSV</button>
+    </div>
+  </div>
+
+
+  <div class="status-strip" id="statusStrip">
+    <div class="live"><span class="dot idle" id="statusDot"></span><span id="statusText">Idle</span></div>
+    <div class="count-badge" id="resultCount">0 found</div>
+  </div>
+
+  <div id="log"></div>
+
+
+  <div style="margin-top:24px;" id="resultsArea">
+    <div class="empty-state">
+      <div class="big">No results yet</div>
+      Choose a country, city, and business type, then hit "Start Finding".
+    </div>
+  </div>
+
+  <footer>
+    Lead Finder — a clean interface over Google's official Places API. Every request is a standard, permitted API call.
+  </footer>
+
+</div>
+
+<script>
+const COUNTRY_CITIES = {
+  "United States": ["New York","Los Angeles","Chicago","Houston","Phoenix","Philadelphia","San Antonio","San Diego","Dallas","San Jose","Austin","Jacksonville","Fort Worth","Columbus","Charlotte","San Francisco","Indianapolis","Seattle","Denver","Washington","Boston","Nashville","Detroit","Portland","Las Vegas","Memphis","Louisville","Baltimore","Milwaukee","Albuquerque","Tucson","Sacramento","Atlanta","Miami","Orlando","Tampa","Minneapolis","Cleveland","New Orleans","Raleigh"],
+  "United Kingdom": ["London","Manchester","Birmingham","Leeds","Edinburgh","Glasgow","Liverpool","Bristol","Sheffield","Newcastle","Nottingham","Leicester","Cardiff","Belfast","Coventry","Bradford","Southampton","Portsmouth","Oxford","Cambridge"],
+  "Germany": ["Berlin","Munich","Hamburg","Frankfurt","Cologne","Stuttgart","Düsseldorf","Dortmund","Essen","Leipzig","Bremen","Dresden","Hannover","Nuremberg","Duisburg","Bochum","Wuppertal","Bielefeld","Bonn","Mannheim"],
+  "Netherlands": ["Amsterdam","Rotterdam","Utrecht","The Hague","Eindhoven","Tilburg","Groningen","Almere","Breda","Nijmegen","Enschede","Haarlem","Arnhem","Zaanstad","Amersfoort","Apeldoorn","Den Bosch","Zwolle","Leiden","Maastricht"],
+  "Sweden": ["Stockholm","Gothenburg","Malmö","Uppsala","Västerås","Örebro","Linköping","Helsingborg","Jönköping","Norrköping","Lund","Umeå","Gävle","Borås","Södertälje","Eskilstuna","Halmstad","Växjö","Karlstad","Sundsvall"],
+  "France": ["Paris","Lyon","Marseille","Toulouse","Nice","Bordeaux","Lille","Nantes","Strasbourg","Montpellier","Rennes","Reims","Le Havre","Saint-Étienne","Toulon","Grenoble","Dijon","Angers","Nîmes","Villeurbanne"],
+  "Ireland": ["Dublin","Cork","Galway","Limerick","Waterford","Drogheda","Dundalk","Swords","Bray","Navan","Kilkenny","Ennis","Carlow","Tralee","Naas","Sligo","Mullingar","Wexford","Athlone","Letterkenny"],
+  "Denmark": ["Copenhagen","Aarhus","Odense","Aalborg","Esbjerg","Randers","Kolding","Horsens","Vejle","Roskilde","Herning","Silkeborg","Næstved","Fredericia","Viborg","Køge","Holstebro","Taastrup","Slagelse","Hillerød"],
+  "Spain": ["Madrid","Barcelona","Valencia","Seville","Malaga","Zaragoza","Murcia","Palma","Las Palmas","Bilbao","Alicante","Córdoba","Valladolid","Vigo","Gijón","Hospitalet","Vitoria","Granada","Elche","Oviedo"],
+  "Norway": ["Oslo","Bergen","Stavanger","Trondheim","Drammen","Fredrikstad","Kristiansand","Sandnes","Tromsø","Sarpsborg","Skien","Ålesund","Sandefjord","Haugesund","Tønsberg","Moss","Porsgrunn","Bodø","Arendal","Hamar"]
+};
+
+const BUSINESS_TYPES = ["Medical Office","Garden Centre","Electrician","Dental Clinic","Plumber","Beauty Salon","Pest Control","Plumbing Services","Pool Plumbing","Pool Repair","Pressure Washing","Roof Repair","Auto Repair","Home Cleaning","Hair Salon","Nail Salon","Med Spa / CoolSculpting","Window Cleaning","Cleaning Services","HVAC & AC Repair","Dentist","Real Estate Agent","Auto Repair Shop","Hotel","Restaurant","Cafe","Food Truck","Custom (type your own)"];
+
+const countrySelect = document.getElementById('countrySelect');
+const citySelect = document.getElementById('citySelect');
+const typeSelect = document.getElementById('typeSelect');
+const customTypeInput = document.getElementById('customTypeInput');
+
+Object.keys(COUNTRY_CITIES).forEach(country => {
+  const opt = document.createElement('option');
+  opt.value = country; opt.textContent = country;
+  countrySelect.appendChild(opt);
+});
+
+function populateCities(country){
+  citySelect.innerHTML = '';
+  COUNTRY_CITIES[country].forEach(city => {
+    const opt = document.createElement('option');
+    opt.value = city; opt.textContent = city;
+    citySelect.appendChild(opt);
+  });
+}
+populateCities(countrySelect.value);
+countrySelect.addEventListener('change', () => populateCities(countrySelect.value));
+
+BUSINESS_TYPES.forEach(t => {
+  const opt = document.createElement('option');
+  opt.value = t; opt.textContent = t;
+  typeSelect.appendChild(opt);
+});
+
+typeSelect.addEventListener('change', () => {
+  const isCustom = typeSelect.value === 'Custom (type your own)';
+  customTypeInput.style.display = isCustom ? 'block' : 'none';
+  if (isCustom) customTypeInput.focus();
+});
+
+function getSelectedBusinessType(){
+  if (typeSelect.value === 'Custom (type your own)'){
+    return customTypeInput.value.trim();
+  }
+  return typeSelect.value;
+}
+
+const speedSlider = document.getElementById('speedSlider');
+const speedLabel = document.getElementById('speedLabel');
+const speedMap = {1:"Slowest — 5s between requests",2:"Slow — 3.5s between requests",3:"Moderate — 2.5s between requests",4:"Fast — 1.5s between requests",5:"Fastest — 0.8s between requests"};
+const speedDelay = {1:5000,2:3500,3:2500,4:1500,5:800};
+speedSlider.addEventListener('input', () => speedLabel.textContent = speedMap[speedSlider.value]);
+
+let results = [];
+let seen = new Set();
+let stopFlag = false;
+let placesService = null;
+let scriptLoaded = false;
+
+function log(msg){
+  const el = document.getElementById('log');
+  const line = document.createElement('div');
+  const t = new Date().toLocaleTimeString();
+  line.textContent = `[${t}] ${msg}`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function setStatus(text, active){
+  document.getElementById('statusText').textContent = text;
+  document.getElementById('statusDot').className = active ? 'dot' : 'dot idle';
+  document.getElementById('statusStrip').classList.toggle('warning', active);
+  document.getElementById('apiBadge').classList.toggle('working', active);
+}
+
+function loadGoogleMaps(key){
+  return new Promise((resolve, reject) => {
+    if (scriptLoaded) return resolve();
+    const script = document.createElement('script');
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&libraries=places`;
+    script.onload = () => { scriptLoaded = true; resolve(); };
+    script.onerror = () => reject(new Error('Google Maps script load failed — check API key.'));
+    document.head.appendChild(script);
+  });
+}
+
+function getDetails(placeId){
+  return new Promise((resolve) => {
+    placesService.getDetails({
+      placeId,
+      fields: ['name','formatted_address','formatted_phone_number','international_phone_number','website','rating','user_ratings_total','business_status','url']
+    }, (place, status) => {
+      resolve(status === 'OK' ? place : null);
+    });
+  });
+}
+
+function copyIcon(idx, field){
+  return `<button class="copy-btn" data-idx="${idx}" data-field="${field}" title="Copy">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+  </button>`;
+}
+
+function renderTable(){
+  const area = document.getElementById('resultsArea');
+  if (results.length === 0){
+    area.innerHTML = `<div class="empty-state"><div class="big">No results yet</div>Choose a country, city, and business type, then hit "Start Finding".</div>`;
+    return;
+  }
+  let html = `<table><thead><tr><th>Name</th><th>Address</th><th>Phone</th><th>Website</th><th>Maps</th><th>Rating</th></tr></thead><tbody>`;
+  results.forEach((r, idx) => {
+    html += `<tr>
+      <td class="name-cell"><span class="cell-value">${escapeHtml(r.name)}</span>${r.name ? copyIcon(idx,'name') : ''}</td>
+      <td><span class="cell-value">${escapeHtml(r.address)}</span>${r.address ? copyIcon(idx,'address') : ''}</td>
+      <td>${r.phone ? `<span class="cell-value">${escapeHtml(r.phone)}</span>${copyIcon(idx,'phone')}` : '<span class="muted">—</span>'}</td>
+      <td>${r.website ? `<a href="${escapeHtml(r.website)}" target="_blank">visit</a>${copyIcon(idx,'website')}` : '<span class="muted">—</span>'}</td>
+      <td>${r.mapsUrl ? `<a href="${escapeHtml(r.mapsUrl)}" target="_blank">map</a>${copyIcon(idx,'mapsUrl')}` : '<span class="muted">—</span>'}</td>
+      <td>${r.rating ? `${r.rating} <span class="muted">(${r.totalReviews||0})</span>` : '<span class="muted">—</span>'}</td>
+    </tr>`;
+  });
+  html += `</tbody></table>`;
+  area.innerHTML = html;
+  document.getElementById('resultCount').textContent = `${results.length} found`;
+}
+
+document.getElementById('resultsArea').addEventListener('click', (e) => {
+  const btn = e.target.closest('.copy-btn');
+  if (!btn) return;
+  const idx = Number(btn.dataset.idx);
+  const field = btn.dataset.field;
+  const value = results[idx] ? results[idx][field] : '';
+  if (!value) return;
+  navigator.clipboard.writeText(value).then(() => {
+    btn.classList.add('copied');
+    const original = btn.innerHTML;
+    btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    setTimeout(() => { btn.innerHTML = original; btn.classList.remove('copied'); }, 1200);
+  });
+});
+
+// ---------- Credentials (single Google API key) ----------
+let sharedApiKey = '';
+const credKeyInput = document.getElementById('credKeyInput');
+const credStatus = document.getElementById('credStatus');
+
+document.getElementById('saveKeyBtn').addEventListener('click', () => {
+  sharedApiKey = credKeyInput.value.trim();
+  credStatus.textContent = sharedApiKey ? 'Saved ✓' : 'Not set';
+});
+// ---------- end Credentials ----------
+
+function escapeHtml(str){
+  if (!str) return '';
+  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toCSV(){
+  const header = ['Name','Address','Phone','International Phone','Website','Google Maps Link','Rating','Total Reviews','Status'];
+  const rows = results.map(r => [r.name,r.address,r.phone,r.intlPhone,r.website,r.mapsUrl,r.rating,r.totalReviews,r.status]);
+  const escape = v => `"${String(v||'').replace(/"/g,'""')}"`;
+  return [header.map(escape).join(','), ...rows.map(row => row.map(escape).join(','))].join('\n');
+}
+
+function downloadCSV(){
+  const blob = new Blob([toCSV()], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `leadfinder_${citySelect.value.replace(/\s/g,'_')}_leads.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('exportBtn').addEventListener('click', downloadCSV);
+
+document.getElementById('stopBtn').addEventListener('click', () => {
+  stopFlag = true;
+  log('Stop requested — finishing current request...');
+});
+
+document.getElementById('startBtn').addEventListener('click', async () => {
+  const key = sharedApiKey;
+  const city = citySelect.value;
+  const country = countrySelect.value;
+  const type = getSelectedBusinessType();
+
+  if (!key){ alert('Save your API key in Credentials (01) first.'); return; }
+  if (!type){ alert('Please choose a business type, or enter one under "Custom".'); return; }
+
+  const startBtn = document.getElementById('startBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+  stopFlag = false;
+  setStatus('Connecting to Google Maps...', true);
+
+  try{
+    await loadGoogleMaps(key);
+    placesService = new google.maps.places.PlacesService(document.createElement('div'));
+  }catch(e){
+    log('Error: ' + e.message);
+    setStatus('Failed to connect', false);
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    return;
+  }
+
+  const query = `${type} in ${city}, ${country}`;
+  log(`Searching: "${query}"`);
+  setStatus(`Searching ${city}...`, true);
+
+  const delay = speedDelay[speedSlider.value];
+  let pageCount = 0;
+  let allPlaces = [];
+  let searchFailed = false;
+  await new Promise((resolve) => {
+    try{
+      placesService.textSearch({query}, function callback(res, status, pag){
+        if (status === google.maps.places.PlacesServiceStatus.OK && res){
+          allPlaces = allPlaces.concat(res);
+          pageCount++;
+          log(`Page ${pageCount}: ${res.length} results retrieved.`);
+          if (pag && pag.hasNextPage && pageCount < 3 && !stopFlag){
+            setTimeout(() => pag.nextPage(), delay);
+          } else {
+            resolve();
+          }
+        } else {
+          if (status === google.maps.places.PlacesServiceStatus.REQUEST_DENIED){
+            log('Request denied — check that your API key has Places API enabled and billing is active.');
+            searchFailed = true;
+          } else if (status !== google.maps.places.PlacesServiceStatus.ZERO_RESULTS){
+            log(`Search ended with status: ${status}`);
+          }
+          resolve();
+        }
+      });
+    }catch(e){
+      log('Search request failed to start: ' + e.message);
+      searchFailed = true;
+      resolve();
+    }
+  });
+
+  if (searchFailed || allPlaces.length === 0){
+    setStatus(searchFailed ? 'Search failed' : 'No results', false);
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    if (!searchFailed) log('No businesses found for this search — try a different city or business type.');
+    return;
+  }
+
+  log(`Found ${allPlaces.length} candidate businesses. Fetching details slowly...`);
+
+  for (const place of allPlaces){
+    if (stopFlag){ log('Stopped by user.'); break; }
+    if (seen.has(place.place_id)) continue;
+    seen.add(place.place_id);
+
+    setStatus(`Fetching details: ${place.name}`, true);
+    const details = await getDetails(place.place_id);
+    await new Promise(r => setTimeout(r, delay));
+
+    const entry = {
+      name: (details && details.name) || place.name,
+      address: (details && details.formatted_address) || place.formatted_address || '',
+      phone: details ? details.formatted_phone_number : '',
+      intlPhone: details ? details.international_phone_number : '',
+      website: details ? details.website : '',
+      mapsUrl: details ? details.url : '',
+      rating: (details && details.rating) || place.rating,
+      totalReviews: details ? details.user_ratings_total : '',
+      status: (details && details.business_status) || ''
+    };
+    results.push(entry);
+    renderTable();
+    log(`Added: ${entry.name}`);
+  }
+
+  setStatus(stopFlag ? 'Stopped' : 'Done', false);
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  document.getElementById('exportBtn').disabled = results.length === 0;
+  log(stopFlag ? 'Search stopped.' : `Finished. ${results.length} businesses collected.`);
+  if (results.length > 0){
+    downloadCSV();
+    log('CSV auto-downloaded.');
+  }
+});
+</script>
+</body>
+</html>
